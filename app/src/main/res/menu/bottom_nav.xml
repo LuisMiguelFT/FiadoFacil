@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/nav_clientes" android:icon="@drawable/ic_people" android:title="Clientes" />
+    <item android:id="@+id/nav_registrar" android:icon="@drawable/ic_add_circle" android:title="Registrar" />
+    <item android:id="@+id/nav_resumen" android:icon="@drawable/ic_bar_chart" android:title="Resumen" />
+</menu>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="verde_marca">#0F6B5B</color>
+    <color name="verde_oscuro">#0B5246</color>
+    <color name="verde">#2E9E55</color>
+    <color name="amarillo">#F2B01E</color>
+    <color name="rojo">#D64545</color>
+    <color name="azul">#1565C0</color>
+    <color name="fondo_verde">#E8F5EC</color>
+    <color name="fondo_amarillo">#FDF3DC</color>
+    <color name="fondo_rojo">#FBE4E4</color>
+    <color name="gris_claro">#E9EFEE</color>
+    <color name="fondo">#F6F6F4</color>
+    <color name="texto">#1E1E1E</color>
+    <color name="texto_sec">#6B6B6B</color>
+    <color name="white">#FFFFFF</color>
+    <color name="icono_fondo">#015C1E</color>
+    <color name="naranja">#E67E22</color>
+    <color name="fondo_naranja">#FDEBD9</color>
+    <color name="rosa">#C2185B</color>
+    <color name="rosa_claro">#FCE4EC</color>
+    <color name="azul_claro">#E3F0FD</color>
+    <!-- Colores que cambian en modo oscuro -->
+    <color name="superficie">#FFFFFF</color>
+    <color name="titulo">#0F6B5B</color>
+    <color name="on_contenedor">#0B5246</color>
+    <color name="contenedor_sec">#E6DEF5</color>
+    <color name="verde_suave">#CDEBE0</color>
+    <!-- Categorías de productos -->
+    <color name="cat_abarrotes">#E67E22</color>
+    <color name="cat_bebidas">#1E88E5</color>
+    <color name="cat_lacteos">#F2A60E</color>
+    <color name="cat_panaderia">#8D6E63</color>
+    <color name="cat_limpieza">#00897B</color>
+    <color name="cat_aseo">#D81B60</color>
+    <color name="cat_otros">#757575</color>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/accion_tema" android:icon="@drawable/ic_luna" android:title="Modo oscuro" app:showAsAction="always" />
+    <item android:id="@+id/accion_salir" android:icon="@drawable/ic_logout" android:title="Cerrar sesión" app:showAsAction="always" />
+    <item android:id="@+id/accion_respaldar" android:title="Respaldar en la nube" app:showAsAction="never" />
+    <item android:id="@+id/accion_restaurar" android:title="Restaurar desde la nube" app:showAsAction="never" />
+    <item android:id="@+id/accion_catalogo" android:title="Mis productos (catálogo)" app:showAsAction="never" />
+    <item android:id="@+id/accion_bodega" android:title="Datos de la bodega y Yape" app:showAsAction="never" />
+    <item android:id="@+id/accion_qr" android:title="Mostrar mi QR de Yape" app:showAsAction="never" />
+    <item android:id="@+id/accion_actualizar" android:title="Buscar actualización" app:showAsAction="never" />
+</menu>

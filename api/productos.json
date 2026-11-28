@@ -1,0 +1,14 @@
+[
+  { "id": 1,  "nombre": "Arroz 1 kg",            "precio": 4.50 },
+  { "id": 2,  "nombre": "Aceite 1 L",            "precio": 9.80 },
+  { "id": 3,  "nombre": "Azúcar rubia 1 kg",     "precio": 3.90 },
+  { "id": 4,  "nombre": "Fideos 500 g",          "precio": 2.80 },
+  { "id": 5,  "nombre": "Leche evaporada",       "precio": 4.20 },
+  { "id": 6,  "nombre": "Atún en lata",          "precio": 6.50 },
+  { "id": 7,  "nombre": "Huevos (1 kg)",         "precio": 8.00 },
+  { "id": 8,  "nombre": "Pan (6 unidades)",      "precio": 1.50 },
+  { "id": 9,  "nombre": "Gaseosa 3 L",           "precio": 9.50 },
+  { "id": 10, "nombre": "Detergente 900 g",      "precio": 8.90 },
+  { "id": 11, "nombre": "Jabón de tocador",      "precio": 2.50 },
+  { "id": 12, "nombre": "Papel higiénico x4",    "precio": 6.00 }
+]

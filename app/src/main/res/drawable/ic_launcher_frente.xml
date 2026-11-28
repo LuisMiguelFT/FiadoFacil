@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Frente del ícono FiadoFácil: bodega con cruz dorada y check de "al día" -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFF5B31B" android:pathData="M53.0,34h2.0a0.8,0.8 0 0,1 0.8,0.8v11.4a0.8,0.8 0 0,1 -0.8,0.8h-2.0a0.8,0.8 0 0,1 -0.8,-0.8v-11.4a0.8,0.8 0 0,1 0.8,-0.8zM48.3,37.5h11.4a0.8,0.8 0 0,1 0.8,0.8v1.7999999999999998a0.8,0.8 0 0,1 -0.8,0.8h-11.4a0.8,0.8 0 0,1 -0.8,-0.8v-1.7999999999999998a0.8,0.8 0 0,1 0.8,-0.8z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M38,48h32a4,4 0 0,1 4,4v22a4,4 0 0,1 -4,4h-32a4,4 0 0,1 -4,-4v-22a4,4 0 0,1 4,-4z" />
+    <path android:fillColor="#FF0F6B5B" android:pathData="M34,48h40v5h-40z" />
+    <path android:fillColor="#FFCDEBE0" android:pathData="M40.0,57h7.0a1.5,1.5 0 0,1 1.5,1.5v6.0a1.5,1.5 0 0,1 -1.5,1.5h-7.0a1.5,1.5 0 0,1 -1.5,-1.5v-6.0a1.5,1.5 0 0,1 1.5,-1.5z" />
+    <path android:fillColor="#FF0F6B5B" android:pathData="M56.5,58h10.0a1.5,1.5 0 0,1 1.5,1.5v17.0a1.5,1.5 0 0,1 -1.5,1.5h-10.0a1.5,1.5 0 0,1 -1.5,-1.5v-17.0a1.5,1.5 0 0,1 1.5,-1.5z" />
+    <path android:fillColor="#FFF5B31B" android:pathData="M63.599999999999994,68.5a1.2,1.2 0 1,0 2.4,0a1.2,1.2 0 1,0 -2.4,0z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M63,73a10,10 0 1,0 20,0a10,10 0 1,0 -20,0z" />
+    <path android:fillColor="#FF22A45D" android:pathData="M65,73a8,8 0 1,0 16,0a8,8 0 1,0 -16,0z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M68.6,73.2l2.9,2.9l5.9,-6.2l1.6,1.5l-7.5,7.8l-4.5,-4.5z" />
+</vector>

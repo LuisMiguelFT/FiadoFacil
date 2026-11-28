@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logo de la Bodega Cruz de Chalpón: tienda con toldo y una cruz dorada -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="48dp"
+    android:viewportWidth="48" android:viewportHeight="48">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M24,1a23,23 0 1,1 0,46a23,23 0 1,1 0,-46z" />
+    <path android:fillColor="#FF0F6B5B" android:pathData="M24,4a20,20 0 1,1 0,40a20,20 0 1,1 0,-40z" />
+    <path android:fillColor="#FFF2B01E" android:pathData="M23,5.5h2v8h-2zM20,7.8h8v2h-8z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M9.5,14h29v2.4h-29z" />
+    <path android:fillColor="#FFF2B01E" android:pathData="M10,16.4h7v4.6h-7zM24,16.4h7v4.6h-7z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M17,16.4h7v4.6h-7zM31,16.4h7v4.6h-7z" />
+    <path android:fillColor="#FFF2B01E" android:pathData="M10,21a3.5,3 0 0,0 7,0zM24,21a3.5,3 0 0,0 7,0z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M17,21a3.5,3 0 0,0 7,0zM31,21a3.5,3 0 0,0 7,0z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M12,25h24v12.5h-24z" />
+    <path android:fillColor="#FFCDEBE0" android:pathData="M14,27.5h5.5v4.5h-5.5zM28.5,27.5h5.5v4.5h-5.5z" />
+    <path android:fillColor="#FF0F6B5B" android:pathData="M21,28.5h6v9h-6z" />
+    <path android:fillColor="#FFF2B01E" android:pathData="M25.3,33a0.8,0.8 0 1,1 0,1.6a0.8,0.8 0 1,1 0,-1.6z" />
+</vector>

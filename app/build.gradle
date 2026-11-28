@@ -1,0 +1,92 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Firebase se activa solo cuando agregas app/google-services.json (ver LEEME.md).
+// Sin ese archivo la app funciona en "modo local".
+if (file('google-services.json').exists()) {
+    apply plugin: 'com.google.gms.google-services'
+}
+
+android {
+    namespace 'com.fiadofacil.respaldo'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.fiadofacil.respaldo"
+        minSdk 26
+        targetSdk 35
+        versionCode 3
+        versionName "1.3"
+
+        // API REST pública de Open Food Facts (catálogo de productos vendidos en Perú)
+        buildConfigField "String", "API_URL", "\"https://world.openfoodfacts.org/\""
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    // Firma de producción: se lee de keystore.properties (en la carpeta raíz del proyecto).
+    // Si el archivo no existe, usa Build > Generate Signed App Bundle / APK de Android Studio.
+    def propsFirma = new Properties()
+    def archivoFirma = rootProject.file('keystore.properties')
+    if (archivoFirma.exists()) {
+        archivoFirma.withInputStream { propsFirma.load(it) }
+    }
+    signingConfigs {
+        if (archivoFirma.exists()) {
+            produccion {
+                storeFile file(propsFirma['storeFile'])
+                storePassword propsFirma['storePassword']
+                keyAlias propsFirma['keyAlias']
+                keyPassword propsFirma['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            if (archivoFirma.exists()) {
+                signingConfig signingConfigs.produccion
+            }
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // Interfaz
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    // Respaldo automático diario en segundo plano
+    implementation 'androidx.work:work-runtime:2.9.1'
+    // Necesario para compilar Worker en Java (Firebase trae una versión vacía de ListenableFuture)
+    implementation 'com.google.guava:guava:32.1.3-android'
+
+    // MVVM: ViewModel + LiveData
+    implementation 'androidx.lifecycle:lifecycle-viewmodel:2.8.7'
+    implementation 'androidx.lifecycle:lifecycle-livedata:2.8.7'
+
+    // Persistencia local: Room
+    implementation 'androidx.room:room-runtime:2.6.1'
+    annotationProcessor 'androidx.room:room-compiler:2.6.1'
+
+    // API REST: Retrofit + JSON (Gson)
+    implementation 'com.squareup.retrofit2:retrofit:2.11.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.11.0'
+
+    // Firebase: Authentication + Cloud Firestore
+    implementation platform('com.google.firebase:firebase-bom:33.7.0')
+    implementation 'com.google.firebase:firebase-auth'
+    implementation 'com.google.firebase:firebase-firestore'
+
+}

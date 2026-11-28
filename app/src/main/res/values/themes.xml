@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tema claro/oscuro (se cambia con el botón de la luna/sol) -->
+    <style name="Base.Theme.MiFiadoFacil" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/verde_marca</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/fondo_verde</item>
+        <item name="colorOnPrimaryContainer">@color/on_contenedor</item>
+        <item name="colorSecondaryContainer">@color/contenedor_sec</item>
+        <item name="android:colorBackground">@color/fondo</item>
+        <item name="android:windowBackground">@color/fondo</item>
+        <item name="android:statusBarColor">@color/verde_oscuro</item>
+        <item name="android:windowAnimationStyle">@style/Animacion.Fiado</item>
+    </style>
+
+    <style name="Theme.MiFiadoFacil" parent="Base.Theme.MiFiadoFacil" />
+
+    <!-- Pantalla de bienvenida -->
+    <style name="Theme.MiFiadoFacil.Splash" parent="Theme.MiFiadoFacil">
+        <item name="android:windowBackground">@drawable/fondo_banner</item>
+        <item name="android:statusBarColor">@color/verde_marca</item>
+        <item name="android:navigationBarColor">@color/verde_oscuro</item>
+    </style>
+
+    <!-- Animación suave al abrir y cerrar pantallas -->
+    <style name="Animacion.Fiado" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/entrar_derecha</item>
+        <item name="android:activityOpenExitAnimation">@anim/salir_izquierda</item>
+        <item name="android:activityCloseEnterAnimation">@anim/entrar_izquierda</item>
+        <item name="android:activityCloseExitAnimation">@anim/salir_derecha</item>
+    </style>
+
+    <style name="Toolbar.Fiado" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@color/verde_marca</item>
+        <item name="titleTextColor">@color/white</item>
+        <item name="navigationIconTint">@color/white</item>
+    </style>
+
+    <!-- Menú de los 3 puntos: claro en modo claro, oscuro en modo oscuro -->
+    <style name="Popup.Fiado" parent="ThemeOverlay.Material3.Light" />
+</resources>

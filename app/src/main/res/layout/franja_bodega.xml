@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Franja fija en la parte superior: siempre muestra el nombre de la bodega -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/franjaBodega"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/verde_oscuro"
+    android:baselineAligned="false"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingHorizontal="14dp"
+    android:paddingVertical="6dp">
+
+    <ImageView
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:contentDescription="Logo de la bodega"
+        android:src="@drawable/logo_bodega" />
+
+    <TextView
+        android:id="@+id/tvFranjaBodega"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:letterSpacing="0.08"
+        android:maxLines="1"
+        android:text="BODEGA CRUZ DE CHALPÓN"
+        android:textColor="#FFF2B01E"
+        android:textSize="13sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:maxLines="1"
+        android:text="Miracosta · Chota · v1.3"
+        android:textColor="@color/verde_suave"
+        android:textSize="11sp" />
+</LinearLayout>

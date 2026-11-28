@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ilustración para el catálogo vacío: caja de productos -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="132dp" android:height="132dp"
+    android:viewportWidth="120" android:viewportHeight="120">
+    <path android:fillColor="#33E67E22" android:pathData="M60,8a52,52 0 1,1 0,104a52,52 0 1,1 0,-104z" />
+    <path android:fillColor="#FFC8873A" android:pathData="M24,48l36,-14l36,14l-36,14z" />
+    <path android:fillColor="#FFB0742E" android:pathData="M24,48l36,14v36l-36,-14z" />
+    <path android:fillColor="#FFD9994A" android:pathData="M96,48l-36,14v36l36,-14z" />
+    <path android:fillColor="#FFF5E3C3" android:pathData="M42,41l36,14v8l-6,2v-7l-36,-14z" />
+    <path android:fillColor="#FF1E88E5" android:pathData="M48,18h10v18h-10z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M50,22h6v4h-6z" />
+    <path android:fillColor="#FFE53935" android:pathData="M64,22a8,8 0 1,1 0,16a8,8 0 1,1 0,-16z" />
+    <path android:fillColor="#FF2E9E5B" android:pathData="M66,18c3,-4 7,-4 9,-3c-2,3 -5,4 -9,3z" />
+</vector>

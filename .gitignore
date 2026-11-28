@@ -1,0 +1,18 @@
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+/app/build
+/app/google-services.json
+
+# Llave de firma: nunca se comparte
+keystore.properties
+*.jks
+*.keystore
+*.apk
+*.dm
