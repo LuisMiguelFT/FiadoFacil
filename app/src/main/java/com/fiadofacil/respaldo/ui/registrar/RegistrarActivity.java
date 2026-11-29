@@ -76,7 +76,7 @@ public class RegistrarActivity extends BaseNavActivity {
     private final Map<Long, Double> saldoPorCliente = new HashMap<>();
     private TextView tvDebeTotal, tvDebeEtiqueta;
     private MaterialButton btnPagoTotal;
-    private TextInputEditText etMonto, etFecha;
+    private TextInputEditText etMonto, etFecha, etCantidad;
     private TextInputLayout tilCliente, tilMonto, tilFecha, tilProducto;
     private MaterialButton btnGuardar;
 
@@ -93,6 +93,7 @@ public class RegistrarActivity extends BaseNavActivity {
         seccionProductos = findViewById(R.id.seccionProductos);
         etMonto = findViewById(R.id.etMonto);
         etFecha = findViewById(R.id.etFecha);
+        etCantidad = findViewById(R.id.etCantidad);
         tilCliente = findViewById(R.id.tilCliente);
         tilMonto = findViewById(R.id.tilMonto);
         tilFecha = findViewById(R.id.tilFecha);
@@ -141,6 +142,14 @@ public class RegistrarActivity extends BaseNavActivity {
             return true;
         });
         tilProducto.setEndIconOnClickListener(v -> agregarProducto());
+        etCantidad.setOnEditorActionListener((v, accion, evento) -> {
+            if (acProducto.getText().toString().trim().isEmpty()) {
+                acProducto.requestFocus();
+            } else {
+                agregarProducto();
+            }
+            return true;
+        });
         findViewById(R.id.btnVerCatalogo).setOnClickListener(v ->
                 startActivity(new android.content.Intent(this, ProductosActivity.class)));
         acCliente.setOnItemClickListener((parent, view, pos, rowId) -> {
@@ -262,23 +271,130 @@ public class RegistrarActivity extends BaseNavActivity {
 
     // ---------------------------------------------------------------- productos
 
-    /** Agrega el producto escrito o elegido como chip; si tiene precio en el catálogo, lo suma al monto. */
+    /** Producto elegido con su cantidad; se guarda en el tag de su chip. */
+    private static class Seleccion {
+        final String nombre;
+        final double precio;   // precio unitario (0 si no está en el catálogo)
+        int cantidad;
+
+        Seleccion(String nombre, double precio, int cantidad) {
+            this.nombre = nombre;
+            this.precio = precio;
+            this.cantidad = cantidad;
+        }
+
+        double total() {
+            return precio * cantidad;
+        }
+    }
+
+    /** Cantidad escrita junto al producto (1 si está vacía); entre 1 y 999. */
+    private int cantidadEscrita() {
+        try {
+            int c = Integer.parseInt(etCantidad.getText() == null ? "" : etCantidad.getText().toString().trim());
+            return Math.max(1, Math.min(999, c));
+        } catch (NumberFormatException e) {
+            return 1;
+        }
+    }
+
+    /**
+     * Agrega el producto escrito o elegido con la cantidad indicada; si tiene precio en el catálogo,
+     * suma precio × cantidad al monto. Si el producto ya está en la lista, solo aumenta su cantidad.
+     */
     private void agregarProducto() {
         String nombre = acProducto.getText().toString().trim();
         if (nombre.isEmpty()) return;
-        Double precio = precioPorProducto.get(nombre);
-        Chip chip = new Chip(this);
-        chip.setText(precio == null || precio <= 0 ? nombre : nombre + " · " + Formato.soles(precio));
-        chip.setTag(nombre);
-        decorarChip(chip, nombre);
-        chip.setCloseIconVisible(true);
-        chip.setOnCloseIconClickListener(v -> {
-            chipsProductos.removeView(chip);
-            if (precio != null && precio > 0) sumarAlMonto(-precio);
-        });
-        chipsProductos.addView(chip);
-        if (precio != null && precio > 0) sumarAlMonto(precio);
+        int cantidad = cantidadEscrita();
+        Double p = precioPorProducto.get(nombre);
+        double precio = p == null || p <= 0 ? 0 : p;
+
+        Chip existente = buscarChip(nombre);
+        if (existente != null) {
+            cambiarCantidad(existente, ((Seleccion) existente.getTag()).cantidad + cantidad);
+        } else {
+            Seleccion sel = new Seleccion(nombre, precio, cantidad);
+            Chip chip = new Chip(this);
+            chip.setTag(sel);
+            decorarChip(chip, nombre);
+            chip.setCloseIconVisible(true);
+            chip.setOnCloseIconClickListener(v -> {
+                Seleccion s = (Seleccion) chip.getTag();
+                chipsProductos.removeView(chip);
+                if (s.precio > 0) sumarAlMonto(-s.total());
+            });
+            chip.setOnClickListener(v -> pedirCantidad(chip));
+            textoChip(chip);
+            chipsProductos.addView(chip);
+            if (precio > 0) sumarAlMonto(sel.total());
+        }
         acProducto.setText("", false);
+        etCantidad.setText("1");
+    }
+
+    private Chip buscarChip(String nombre) {
+        for (int i = 0; i < chipsProductos.getChildCount(); i++) {
+            View v = chipsProductos.getChildAt(i);
+            if (v instanceof Chip && v.getTag() instanceof Seleccion
+                    && ((Seleccion) v.getTag()).nombre.equalsIgnoreCase(nombre)) {
+                return (Chip) v;
+            }
+        }
+        return null;
+    }
+
+    /** "4 × Galletas de vainilla · S/ 4.00" (o solo el nombre si es 1 y no tiene precio). */
+    private void textoChip(Chip chip) {
+        Seleccion s = (Seleccion) chip.getTag();
+        String texto = s.cantidad > 1 ? s.cantidad + " × " + s.nombre : s.nombre;
+        if (s.precio > 0) texto += " · " + Formato.soles(s.total());
+        chip.setText(texto);
+    }
+
+    /** Cambia la cantidad de un producto ya agregado y ajusta el monto con la diferencia. */
+    private void cambiarCantidad(Chip chip, int nueva) {
+        Seleccion s = (Seleccion) chip.getTag();
+        nueva = Math.max(1, Math.min(999, nueva));
+        double antes = s.total();
+        s.cantidad = nueva;
+        if (s.precio > 0) sumarAlMonto(s.total() - antes);
+        textoChip(chip);
+    }
+
+    /** Al tocar un producto agregado se puede corregir su cantidad. */
+    private void pedirCantidad(Chip chip) {
+        Seleccion s = (Seleccion) chip.getTag();
+        TextInputEditText campo = new TextInputEditText(this);
+        campo.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+        campo.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(3)});
+        campo.setText(String.valueOf(s.cantidad));
+        campo.setSelectAllOnFocus(true);
+        campo.setGravity(android.view.Gravity.CENTER);
+        android.widget.FrameLayout marco = new android.widget.FrameLayout(this);
+        int pad = (int) (24 * getResources().getDisplayMetrics().density);
+        marco.setPadding(pad, pad / 2, pad, 0);
+        marco.addView(campo);
+        new MaterialAlertDialogBuilder(this)
+                .setTitle("Cantidad de " + s.nombre)
+                .setMessage(s.precio > 0 ? "Precio unitario: " + Formato.soles(s.precio) : null)
+                .setView(marco)
+                .setNegativeButton("Cancelar", null)
+                .setPositiveButton("Aceptar", (d, w) -> {
+                    int nueva;
+                    try {
+                        nueva = Integer.parseInt(campo.getText() == null ? "" : campo.getText().toString().trim());
+                    } catch (NumberFormatException e) {
+                        return;
+                    }
+                    if (nueva <= 0) {
+                        chipsProductos.removeView(chip);
+                        if (s.precio > 0) sumarAlMonto(-s.total());
+                    } else {
+                        cambiarCantidad(chip, nueva);
+                    }
+                })
+                .show();
+        campo.requestFocus();
     }
 
     /** Ícono y color de la categoría (o la foto del producto, si tiene). */
@@ -313,14 +429,24 @@ public class RegistrarActivity extends BaseNavActivity {
         etMonto.setText(nuevo == 0 ? "" : String.format(Locale.US, "%.2f", nuevo));
     }
 
+    /**
+     * Productos elegidos, uno por unidad: 4 galletas = 4 líneas. Así la boleta y el historial
+     * las agrupan como "4 × Galletas" sin cambiar cómo se guarda el movimiento.
+     */
     private List<String> productosElegidos() {
         List<String> lista = new ArrayList<>();
         for (int i = 0; i < chipsProductos.getChildCount(); i++) {
             Object tag = chipsProductos.getChildAt(i).getTag();
-            if (tag != null) lista.add(tag.toString());
+            if (tag instanceof Seleccion) {
+                Seleccion s = (Seleccion) tag;
+                for (int k = 0; k < s.cantidad; k++) lista.add(s.nombre);
+            }
         }
         String escrito = acProducto.getText().toString().trim();
-        if (!escrito.isEmpty()) lista.add(escrito);
+        if (!escrito.isEmpty()) {
+            int cantidad = cantidadEscrita();
+            for (int k = 0; k < cantidad; k++) lista.add(escrito);
+        }
         return lista;
     }
 
@@ -513,6 +639,7 @@ public class RegistrarActivity extends BaseNavActivity {
         etMonto.setText("");
         acProducto.setText("", false);
         chipsProductos.removeAllViews();
+        etCantidad.setText("1");
         establecerFecha(System.currentTimeMillis());
         toggle.check(R.id.btnTipoDeuda);
         moraPorcentaje = -1;

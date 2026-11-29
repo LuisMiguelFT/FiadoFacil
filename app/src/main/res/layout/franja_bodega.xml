@@ -36,7 +36,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
         android:maxLines="1"
-        android:text="Miracosta · Chota · v1.3"
+        android:text="Miracosta · Chota · v1.4"
         android:textColor="@color/verde_suave"
         android:textSize="11sp" />
 </LinearLayout>
