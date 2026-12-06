@@ -240,7 +240,7 @@ public class RespaldoRepository {
                             r = Resultado.exito("Se restauraron " + clientes.size() + " clientes y "
                                     + movimientos.size() + " movimientos.");
                         } catch (Exception e) {
-                            r = Resultado.fallo("El respaldo tiene datos inválidos y no se restauró.");
+                            r = Resultado.fallo("El respaldo tiene datos inválidos y no se restauró: " + e.getMessage());
                         }
                         Resultado<String> fin = r;
                         Hilos.principal(() -> cb.alTerminar(fin));
@@ -303,12 +303,43 @@ public class RespaldoRepository {
     // ---------------------------------------------------------------- utilidades
 
     private void reemplazar(List<Cliente> clientes, List<Movimiento> movimientos) {
+        List<Cliente> limpios = limpiarClientes(clientes, movimientos);
         db.runInTransaction(() -> {
             db.movimientoDao().borrarTodo();
             db.clienteDao().borrarTodo();
-            db.clienteDao().insertarTodos(clientes);
+            db.clienteDao().insertarTodos(limpios);
             db.movimientoDao().insertarTodos(movimientos);
         });
+    }
+
+    /**
+     * Arregla respaldos con datos cruzados (por reinstalar la app o cambiar de cuenta):
+     * - Dos clientes con el mismo celular: el segundo se queda sin celular (el celular es único).
+     * - Movimientos de un cliente que no está en el respaldo: se crea un "Cliente recuperado"
+     *   para no perder esas deudas ni pagos.
+     */
+    private static List<Cliente> limpiarClientes(List<Cliente> clientes, List<Movimiento> movimientos) {
+        List<Cliente> lista = new ArrayList<>(clientes);
+        java.util.Collections.sort(lista, (a, b) -> Long.compare(a.id, b.id));
+        java.util.Set<String> celulares = new java.util.HashSet<>();
+        java.util.Set<Long> ids = new java.util.HashSet<>();
+        for (Cliente c : lista) {
+            if (c.nombre == null) c.nombre = "";
+            if (c.celular != null && c.celular.trim().isEmpty()) c.celular = null;
+            if (c.celular != null && !celulares.add(c.celular)) c.celular = null;
+            ids.add(c.id);
+        }
+        for (Movimiento m : movimientos) {
+            if (m.tipo == null) m.tipo = Movimiento.DEUDA;
+            if (!ids.contains(m.clienteId)) {
+                Cliente nuevo = new Cliente();
+                nuevo.id = m.clienteId;
+                nuevo.nombre = "Cliente recuperado " + m.clienteId;
+                lista.add(nuevo);
+                ids.add(m.clienteId);
+            }
+        }
+        return lista;
     }
 
     private void marcarYResponder(RepoCallback<String> cb, String tipo, String mensaje) {
